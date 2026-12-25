@@ -1,5 +1,7 @@
 # Zeroed
 
+[![Build and test](https://github.com/hamza-chekir/zeroed/actions/workflows/build.yml/badge.svg)](https://github.com/hamza-chekir/zeroed/actions/workflows/build.yml)
+
 A 3D aim trainer for Linux, built around one thing: the shortest possible delay between your mouse and the picture.
 
 ![Zeroed in action](docs/demo.gif)
@@ -22,7 +24,21 @@ The pictures come from the built-in test player, so don't compare your scores wi
 
 ## Install
 
-You need a 64-bit Linux PC with OpenGL 3.3. To build it you need CMake, git and a C++20 compiler, plus the usual X11, Wayland and sound headers.
+You need a 64-bit Linux PC with OpenGL 3.3. The ready-made download needs a system from about 2024 or newer, such as Arch, Ubuntu 24.04, Debian 13 or Fedora 39. On older ones, build it yourself.
+
+**Ready-made:** get `zeroed-1.0.0-linux-x86_64.tar.gz` from [Releases](https://github.com/hamza-chekir/zeroed/releases), then:
+
+```sh
+tar xf zeroed-1.0.0-linux-x86_64.tar.gz
+cd zeroed-1.0.0
+./install.sh
+```
+
+Zeroed then shows up in your app menu. It goes in `~/Applications/Zeroed`; to put it somewhere else, run `./install.sh /your/folder`. To remove it, delete that folder and `~/.local/share/applications/zeroed.desktop`.
+
+### Build it yourself
+
+You need CMake, git and a C++20 compiler, plus the usual X11, Wayland and sound headers.
 
 **Arch, CachyOS**
 
@@ -44,7 +60,7 @@ cd zeroed
 ./install.sh
 ```
 
-The first build downloads and compiles SDL3, so it takes a few minutes. Zeroed then shows up in your app menu. It goes in `~/Applications/Zeroed`; to put it somewhere else, run `./install.sh /your/folder`.
+The first build downloads and compiles SDL3, so it takes a few minutes.
 
 ## Keys
 
@@ -90,6 +106,8 @@ Settings and saved runs are in `~/.local/share/zeroed`. Menu movement can be tur
 | `src/selftest.cpp` | The checks behind `--selftest` |
 | `bake/` | Blender scripts that ray-trace the range |
 
-## Credits
+## Licence
 
-[SDL3](https://libsdl.org) (zlib licence), [stb](https://github.com/nothings/stb) (MIT or public domain) and the fonts [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) and Sofia Sans Extra Condensed (SIL Open Font License 1.1). Their licences are in `licenses/`.
+Zeroed is under the [MIT licence](LICENSE). It includes [SDL3](https://libsdl.org) (zlib licence), [stb](https://github.com/nothings/stb) (MIT or public domain) and the fonts [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) and Sofia Sans Extra Condensed (SIL Open Font License 1.1). Their licences are in `licenses/`.
+
+Zeroed is not affiliated with the makers of any game named here.
