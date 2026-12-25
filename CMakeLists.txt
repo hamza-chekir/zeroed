@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.16)
+project(zeroed CXX C ASM)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+set(CMAKE_CXX_STANDARD 20)
+
+# SDL is linked in, so the program needs nothing else installed. An SDL3 you built yourself is used if CMake finds it with a static library.
+find_package(SDL3 3.4 QUIET CONFIG COMPONENTS SDL3-static)
+if(NOT TARGET SDL3::SDL3-static)
+  include(FetchContent)
+  set(SDL_STATIC ON CACHE BOOL "" FORCE)
+  set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+  set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
+  FetchContent_Declare(SDL3 GIT_REPOSITORY https://github.com/libsdl-org/SDL.git GIT_TAG release-3.4.22 GIT_SHALLOW TRUE)
+  FetchContent_MakeAvailable(SDL3)
+endif()
+
+add_executable(zeroed src/main.cpp src/screens.cpp src/ui.cpp src/gfx.cpp src/game.cpp src/settings.cpp src/tune.cpp src/motion.cpp src/audio.cpp src/selftest.cpp src/assets.S)
+set_source_files_properties(src/assets.S PROPERTIES COMPILE_OPTIONS "-I${CMAKE_SOURCE_DIR}/assets")
+target_compile_options(zeroed PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-O2 -Wall -Wno-misleading-indentation -Wno-unused-function>)
+target_link_libraries(zeroed PRIVATE SDL3::SDL3-static -static-libstdc++ -static-libgcc)

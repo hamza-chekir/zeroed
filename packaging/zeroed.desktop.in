@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Zeroed
+GenericName=Aim trainer
+Comment=3D aim trainer
+Exec="@DIR@/zeroed"
+Icon=@DIR@/zeroed.png
+Terminal=false
+Categories=Game;ActionGame;
+Keywords=aim;fps;training;gridshot;
+StartupWMClass=zeroed
+PrefersNonDefaultGPU=false

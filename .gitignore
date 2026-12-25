@@ -1,0 +1,5 @@
+build/
+bake/out/
+bake/node_modules/
+performance.txt
+__pycache__/
